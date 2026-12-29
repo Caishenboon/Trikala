@@ -37,8 +37,8 @@ from .topics.v1 import (
     SIGNAL_METHOD_ID as TOPIC_SIGNAL_METHOD_ID,
     run_topic_research_v1,
 )
+from .life_chart.v1_1 import run_life_trend_v1_1
 from .life_chart import (
-    METHOD_ID as LIFE_TREND_METHOD_ID,
     OPERATION as LIFE_TREND_OPERATION,
     run_life_trend_v1,
 )
@@ -70,6 +70,12 @@ RESULT_SCHEMA_VERSION = "engine-result/1.0.0"
 MODULES = {
     "calendar", "bazi", "ziwei", "yijing", "signals", "inference",
     "past-life", "bardo", "relationship", "life-chart", "upstream", "traditional-complete",
+}
+
+
+LIFE_TREND_RUNNERS = {
+    "life-trend-research-v1.0.0": run_life_trend_v1,
+    "life-trend-research-v1.1.0": run_life_trend_v1_1,
 }
 
 
@@ -144,7 +150,7 @@ def validate_request(request: dict) -> dict:
         )
     if "life-chart" in modules and (
         modules != ["life-chart"]
-        or value["ruleset_bundle_id"] != "life-trend-research-v1.0.0"
+        or value["ruleset_bundle_id"] not in LIFE_TREND_RUNNERS
     ):
         raise EngineError(
             INPUT_INVALID,
@@ -289,7 +295,7 @@ def validate_request(request: dict) -> dict:
                 INPUT_INVALID,
                 "research operation and ruleset bundle do not match",
             )
-    if bundle["bundle_id"] == "life-trend-research-v1.0.0":
+    if bundle["bundle_id"] in LIFE_TREND_RUNNERS:
         if snapshot.get("operation") != LIFE_TREND_OPERATION:
             raise EngineError(
                 INPUT_INVALID,
@@ -740,7 +746,7 @@ def execute(request: dict) -> dict:
                     content_hash(item),
                 ),
             )
-    elif bundle["bundle_id"] == "life-trend-research-v1.0.0":
+    elif bundle["bundle_id"] in LIFE_TREND_RUNNERS:
         snapshot = validated["input_snapshot"]
         factors = snapshot.get("factors", [])
         if isinstance(factors, list):
@@ -874,9 +880,11 @@ def execute(request: dict) -> dict:
     if "life-chart" in validated["requested_modules"]:
         definition = bundle["modules"]["life-chart"]
         if definition["enabled"]:
-            result, life_trend_trace = run_life_trend_v1(
+            result, life_trend_trace = LIFE_TREND_RUNNERS[bundle["bundle_id"]](
                 validated["input_snapshot"]
             )
+            if "ruleset_hash" in bundle and bundle["ruleset_hash"] != result["ruleset_hash"]:
+                raise EngineError(RULESET_HASH_MISMATCH, "life trend asset and bundle disagree")
             life_trend_metadata = {
                 "life_trend_core_output_hash": result["core_output_hash"],
                 "life_trend_deterministic_report_hash": result[
@@ -888,8 +896,8 @@ def execute(request: dict) -> dict:
             }
             module = {
                 "module_id": "life-chart",
-                "module_version": "1.0.0",
-                "method_id": LIFE_TREND_METHOD_ID,
+                "module_version": bundle["bundle_version"],
+                "method_id": definition["method_id"],
                 "method_status": "research_active",
                 "tradition_scope": "sanji_original",
                 "review_status": "UNCONFIRMED",

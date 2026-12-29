@@ -1,8 +1,29 @@
 # Third-party notices
 
-This private repository uses the pinned projects listed in `third-party-lock.json`.
-The lock is the authoritative machine-readable inventory; this notice is a
-human-readable summary and is not a repository license.
+## Personal desktop candidate
+
+The application needs Python, its standard library and a browser. The locally packaged
+wheels retain their upstream licenses. Checksums are in `solo/wheels/SHA256SUMS`.
+
+| Item | Version | License | Role |
+|---|---|---|---|
+| cosinekitty/astronomy | 2.1.19 | MIT | Solar terms, wheel with license |
+| 6tail/lunar-python | 1.4.8 | MIT | Lunar dates and separate pillar comparison, wheel with license |
+| tzdata | 2025.2 | Apache-2.0 | Portable IANA zone data, license in wheel |
+| yaomancy/liuyao-engine | 0.1.0 | Apache-2.0 | Selected mechanical file with original LICENSE and NOTICE, additional notices under LICENSES/liuyao-* |
+| @hnw/date-tibetan | 1.0.2 | MIT | Build-time Phugpa table generator |
+| astronomia | 4.3.1 | MIT | Generator dependency |
+| @fontsource/noto-serif-tibetan | 6.0.0 | OFL-1.1 | Local unmodified regular Tibetan webfont, license under LICENSES |
+| dorjeduck/tibcal | 01591b5 | MIT | External build comparison only, no code redistributed |
+
+No third-party religious text or museum image is included. The mountain and lamp illustrations were
+generated for this project. The logo, instrument diagrams and line icons were drawn for the desktop interface.
+These notes describe the candidate and do not authorize a public release.
+
+## Historical and development dependencies
+
+The following table and `third-party-lock.json` cover the historical system and
+development tools. They do not describe the personal application's installation needs.
 
 | Project | Version | License | Use |
 |---|---:|---|---|

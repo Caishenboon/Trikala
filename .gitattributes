@@ -1,0 +1,7 @@
+
+# Binary civil-date table, never convert embedded newlines on checkout.
+solo/assets/phugpa.bin binary
+solo/assets/*.woff2 binary
+solo/wheels/*.whl binary
+*.bat text eol=crlf
+*.command text eol=lf
