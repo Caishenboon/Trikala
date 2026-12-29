@@ -63,9 +63,10 @@ class Desktop:
         self.p.goto(app.link)
         self.p.locator(".landscape").wait_for()
         assert self.p.url == self.origin + "/"
-        assert self.p.evaluate(
-            'document.fonts.ready.then(()=>document.fonts.check("19px Tibetan","བློ"))'
-        )
+        self.p.evaluate("document.fonts.ready")
+        expect(self.p.locator(".landscape h1")).to_have_text("愿众生找到自己的路。")
+        expect(self.p.locator(".landscape [lang=en]")).to_have_text("May all beings find their own path.")
+        assert not self.p.locator("#question, [data-act=prompt]").count()
         self.check()
 
     def check(self):
@@ -181,11 +182,14 @@ class Desktop:
         assert p.locator('a[target="_blank"][rel*="noreferrer"]').count() >= 6
         self.shot("03-来处")
         self.goto("今日")
+        self.click(".golden")
+        assert self.p.evaluate(
+            'document.fonts.ready.then(()=>document.fonts.check("19px Tibetan","བློ"))'
+        )
         text = p.locator("#question").inner_text()
         self.action("prompt")
         selected = p.locator("#question").inner_text()
         assert selected != text
-        self.click(".golden")
         assert self.field("prompt").input_value() == selected
         self.has("静坐计时")
         for k in ("precious", "change", "cycle", "action", "kindness", "change"):

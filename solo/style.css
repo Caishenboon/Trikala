@@ -771,14 +771,16 @@ footer .textbtn {
   border-left: 1px solid #ebc78661;
 }
 .landscape h1 {
+  white-space: nowrap;
   color: #fcf4e2;
-  font-size: clamp(43px,4.2vw,66px);
+  font-size: clamp(26px,3.05vw,51px);
   font-weight: 600;
   line-height: 1.32;
   letter-spacing: .075em;
   margin: 14px 0 12px;
 }
 .landscape p {
+  color: #eed7ad;
   font: 400 clamp(18px,1.39vw,21px)/1.75 var(--serif);
   letter-spacing: .025em;
   text-shadow: 0 1px 8px #060b13;
@@ -2058,7 +2060,7 @@ pre {
   .hex-line { grid-template-columns: .8fr 1.9fr 1.2fr; }
   .hex-line > span:last-child { grid-column: 1/-1; }
   .hero-text { max-width: 370px; }
-  .landscape h1 { font-size: 36px; }
+  .landscape h1 { font-size: clamp(20px, 6vw, 32px); }
   .landscape .actions { gap: 14px; }
   .date-line > div:first-child { flex-basis: 100%; }
   .dharma-day::before { display: none; }

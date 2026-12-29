@@ -152,8 +152,6 @@ function setPrompt() {
   state.step = (state.step + 1) % 3;
   const next = question(state.topic, state.day, state.step);
   $("#question").textContent = next;
-  const openPractice = $(".landscape [data-go='观修']");
-  if (openPractice) openPractice.dataset.step = String(state.step);
   const target = $('input[name="prompt"]');
   if (target) target.value = next;
 }

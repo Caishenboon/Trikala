@@ -22,7 +22,7 @@ import {
 
 export const themes = {
   precious: {
-    name: "暇满难得",
+    name: "此生难得",
     icon: "gem",
     short: "珍惜现有的条件",
     context:
@@ -34,7 +34,7 @@ export const themes = {
     ],
   },
   change: {
-    name: "寿命无常",
+    name: "刹那流转",
     icon: "change",
     short: "看见正在发生的变化",
     context:
@@ -42,11 +42,11 @@ export const themes = {
     questions: [
       "哪一件总想着改天再做的事，今天就能开始？",
       "今天再看熟悉的地方，有什么已经不同？",
-      "如果眼前的相聚有限，最想好好说一句什么？",
+      "万事皆在变化，此刻有什么值得你用心珍惜？",
     ],
   },
   cycle: {
-    name: "轮回过患",
+    name: "离苦得自在",
     icon: "cycle",
     short: "觉察反复带来的苦",
     context:
@@ -58,7 +58,7 @@ export const themes = {
     ],
   },
   action: {
-    name: "因果不虚",
+    name: "因缘相续",
     icon: "sprout",
     short: "留意言行留下的影响",
     context:
@@ -165,13 +165,11 @@ export function monthlyGrid(day, rows, month = day) {
  }).join("")}</div>
  <div class="key"><i></i>有记录<span>${act("lookup", "三历查日" + icon("right", 14), "textbtn muted", 'aria-haspopup="dialog"')}</span></div>`;
 }
-export function hero(topic, day, step) {
-  const t = themes[topic],
-    past = day !== today();
+export function hero(day) {
   return `<section class="landscape"><div class="hero-text">
- <div class="eyebrow"><i></i>${past ? "一日一思" : "今日一思"}<span>·</span>${topic === "kindness" ? "慈悲反思" : "四种转心思维" + tibetan}</div>
- <h1>${t.name}</h1><p id="question">${esc(question(topic, day, step))}</p>
- <div class="actions">${day > today() ? act("today", "回到今天" + icon("arrow", 18), "btn golden") : go("观修", "开始观修" + icon("arrow", 18), "btn golden", `data-topic="${topic}" data-day="${day}" data-step="${step}"`)}${act("prompt", icon("refresh", 15) + "换一问", "lightbtn")}</div>
+ <h1>愿众生找到自己的路。</h1>
+ <p lang="en">May all beings find their own path.</p>
+ <div class="actions">${day > today() ? act("today", "回到今天" + icon("arrow", 18), "btn golden") : go("观修", "开始观修" + icon("arrow", 18), "btn golden", `data-day="${day}"`)}</div>
  </div></section>`;
 }
 export function dateBar(day, cal) {

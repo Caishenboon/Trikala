@@ -94,9 +94,9 @@ function todayView(rows) {
  }</div>`;
 }
 export function home(state, cal) {
-  const { rows, day, topic, step, month } = state;
+  const { rows, day, month } = state;
   return `${dateBar(day, cal)}
- ${hero(topic, day, step)}
+ ${hero(day)}
  ${quickTools()}
  <div class="home-grid">
  <div class="day-entries">${day === today() ? todayView(rows) : datesView(rows, day)}</div>

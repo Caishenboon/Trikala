@@ -2,15 +2,17 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Download the desktop edition](https://github.com/Caishenboon/Trikala/releases/latest)
 
-What did you notice today? What would you like to do differently tomorrow?
+> May all beings find their own path.
+>
+> 愿众生找到自己的路。
 
 Trikala is a private desktop journal with a Chinese interface. Begin with a reflection, write down one intention, and return to it later. The journal draws on public Nyingma teachings on the four thoughts that turn the mind and on compassion. A separate workspace offers traditional Chinese charts and the I Ching.
 
-![Trikala 2 desktop home with a daily reflection, three chart shortcuts and a calendar](docs/desktop/home.png)
+![Trikala 2 desktop home with a mountain landscape, three chart shortcuts and a calendar](docs/desktop/home.png)
 
 ## Start offline
 
-Download **Trikala-2.0.0-Desktop.zip** from [Releases](https://github.com/Caishenboon/Trikala/releases), then extract the entire folder. You need [Python 3.11 or newer](https://www.python.org/downloads/) with SQLite and a modern browser. Python dependencies, illustrations, and calendar data are included. No account, API key, Docker, Node.js, or database server is required.
+Download **Trikala-2.0.1-Desktop.zip** from [Releases](https://github.com/Caishenboon/Trikala/releases), then extract the entire folder. You need [Python 3.11 or newer](https://www.python.org/downloads/) with SQLite and a modern browser. Python dependencies, illustrations, and calendar data are included. No account, API key, Docker, Node.js, or database server is required.
 
 | Platform | Launch from the extracted folder |
 |---|---|
@@ -22,7 +24,7 @@ To try fictional entries in memory, run `python3 start_solo.py --demo` (Windows 
 
 ## Explore the desktop
 
-- **今日 · Today** displays a daily question, pending reflections, and a calendar. Look up Gregorian, Chinese lunar, and Phugpa dates.
+- **今日 · Today** opens with a wish, pending reflections, and a calendar. Look up Gregorian, Chinese lunar, and Phugpa dates.
 - **观修 · Reflection** offers a quiet timer and space to write. Return to an intention without scoring the day.
 - **术数 · Charts** calculates BaZi and a limited San He Zi Wei chart, or records six physical three-coin throws for an I Ching reading.
 - **三际录 · Journal** lets you search, replay the original result, and compare it with a new analysis.

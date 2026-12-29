@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 · May all beings find their own path
+
+- Keep a single bilingual wish on the home screen. Choose questions in Reflection.
+- Refresh the four reflection titles and the desktop screenshots.
+
 ## 2.0.0 · Trikala Desktop
 
 - Run a personal journal locally with Python, SQLite, and a browser.
