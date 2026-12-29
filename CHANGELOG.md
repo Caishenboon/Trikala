@@ -1,6 +1,15 @@
 # Changelog
 
-## 1.0.0-rc.1 — unreleased
+## 2.0.0 · Trikala Desktop
+
+- Run a personal journal locally with Python, SQLite, and a browser.
+- Add daily reflections, a three-calendar lookup, and illustrated chart reports.
+- Export and restore books. Replay old results with their original rules.
+- Version neutral scoring separately and remove manual direction labels from new entries.
+
+## 1.0.0 · Original web release
+
+The first public tag preserves the original web implementation and its internal RC version.
 
 - 完成确定性机械排盘、六象与专题研究、命势时序和三际断章链路；
 - 三际录、Replay、Reanalysis 与版本比较使用 PostgreSQL；

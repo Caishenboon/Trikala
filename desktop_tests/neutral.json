@@ -1,0 +1,71 @@
+{
+  "request": {
+    "schema_version": "engine-request/1.0.0",
+    "engine_api_version": "1.0",
+    "run_id": "solo-v1",
+    "run_mode": "research_preview",
+    "requested_modules": [
+      "life-chart"
+    ],
+    "input_snapshot": {
+      "operation": "run_life_trend_v1",
+      "profile_id": "00000000-0000-0000-0000-000000000001",
+      "subject_id": "00000000-0000-0000-0000-000000000001",
+      "as_of": "2026-04-01T00:00:00+00:00",
+      "start_date": "2024-01-01",
+      "end_date": "2026-04-01",
+      "granularity": "year",
+      "future_bucket_count": 2,
+      "factors": [
+        {
+          "factor_id": "00000000-0000-0000-0000-000000000001:lx_meng",
+          "factor_type": "lx_meng",
+          "factor_kind": "evidence",
+          "source_system": "authorized_user_record",
+          "source_record_id": "00000000-0000-0000-0000-000000000001",
+          "source_fact_path": "record/lx_meng",
+          "occurred_on": "2024-01-01",
+          "date_precision": "exact_date",
+          "direction": "neutral",
+          "magnitude_bp": 1600,
+          "source_reliability_bp": 7000,
+          "mapping_reliability_bp": 7000,
+          "independence_group": "00000000-0000-0000-0000-000000000001",
+          "shared_source_group": "record:00000000-0000-0000-0000-000000000001",
+          "tags": [
+            "水"
+          ],
+          "boundary_sensitivity_bp": 0,
+          "conflict": false,
+          "epistemic_status": "observed",
+          "rule_id": "LIFE_TREND.AUTHORIZED_RECORD.V1",
+          "rule_version": "1.0.0"
+        }
+      ]
+    },
+    "ruleset_bundle_id": "life-trend-research-v1.0.0",
+    "data_versions": {
+      "tzdb": "2025.2",
+      "ephemeris": "astronomy-engine/2.1.19",
+      "calendar_dataset": "calendar-baseline/1.0.0"
+    },
+    "deterministic_context": {
+      "as_of": "2026-04-01T00:00:00+00:00",
+      "random_method": "none",
+      "random_seed": null
+    },
+    "requested_trace_level": "full"
+  },
+  "goldens": {
+    "1.0.0": {
+      "supports": "sha256:a05c718f4b31e95eb9ff9f1b5a958dcdc7f368823748afd6582da85054f54915",
+      "neutral": "sha256:737dadc8f0eedc3a98b6e5fa1ef9298f6c91a3cca84236e6d99120fa1db491f1",
+      "counters": "sha256:c16eef222a32fc7c9cb39824ba45d59cc86e9762987ff4a276fc75e4bc862b81"
+    },
+    "1.1.0": {
+      "supports": "sha256:207de386da298f8b068fd7be9df497f9c59a8da4217701129bd1bf0e18132e1d",
+      "neutral": "sha256:21f8f734abde0dba2dff46c8ade604aaeb55a99c70e83f6fd25d0b7e933afa12",
+      "counters": "sha256:6c4f696d1a9f383b299e1dcc02a52b6c8e73bce47de4cf7d210f7cb5bccdfbba"
+    }
+  }
+}

@@ -1,48 +1,48 @@
 # Trikala · 三际观
 
-**English** · [简体中文](README.zh-CN.md) · [Release v1.0.0](https://github.com/Caishenboon/Trikala/releases/tag/v1.0.0) · [User guide in Chinese](docs/user-guide.md)
+**English** · [简体中文](README.zh-CN.md) · [Download the desktop edition](https://github.com/Caishenboon/Trikala/releases/latest)
 
-How do old promises, relationships, and habits shape the choices we make today? What might change if we chose differently?
+What did you notice today? What would you like to do differently tomorrow?
 
-Trikala is a personal journal and research tool. Record experiences, dreams, and relationships, then revisit them through the I Ching, BaZi, and Zi Wei Dou Shu. Separate research topics draw on Tibetan Buddhist ideas of karma, rebirth, and the bardo.
+Trikala is a private desktop journal with a Chinese interface. Begin with a reflection, write down one intention, and return to it later. The journal draws on public Nyingma teachings on the four thoughts that turn the mind and on compassion. A separate workspace offers traditional Chinese charts and the I Ching.
 
-![Trikala desktop home screen with fictional journal entries](docs/product/evidence/screenshots/v1-ux-home-desktop-1440.png)
+![Trikala 2 desktop home with a daily reflection, three chart shortcuts and a calendar](docs/desktop/home.png)
 
-## What you can do
+## Start offline
 
-- **Keep a journal.** Save observations alongside a reading and return to them as events unfold.
-- **Explore traditional methods.** Enter six physical three-coin throws, calculate the Four Pillars, or inspect a Zi Wei chart using a limited San He profile.
-- **Trace a result.** Follow a report back to the inputs and versioned rules that produced it. Replay it with the original rules or save a new analysis for comparison.
+Download **Trikala-2.0.0-Desktop.zip** from [Releases](https://github.com/Caishenboon/Trikala/releases), then extract the entire folder. You need [Python 3.11 or newer](https://www.python.org/downloads/) with SQLite and a modern browser. Python dependencies, illustrations, and calendar data are included. No account, API key, Docker, Node.js, or database server is required.
 
-| Four Pillars | Three-coin I Ching |
+| Platform | Launch from the extracted folder |
 |---|---|
-| ![BaZi chart](docs/product/evidence/screenshots/v1-2-bazi-instrument-1440.png) | ![I Ching chart](docs/product/evidence/screenshots/v1-2-yijing-instrument-1440.png) |
+| Windows | Double-click `启动三际观.bat` or run `py -3 start_solo.py` |
+| macOS | Open `启动三际观.command` or run `sh ./启动三际观.command` |
+| Linux | Run `python3 start_solo.py` |
 
-## Run the web app
+To try fictional entries in memory, run `python3 start_solo.py --demo` (Windows users can substitute `py -3`). The app opens your browser on a temporary loopback address. Keep the address private and stop the process with Ctrl+C. Closing the tab alone leaves the process running.
 
-[v1.0.0](https://github.com/Caishenboon/Trikala/releases/tag/v1.0.0) is the first public source release of the invitation-only web app. The interface and most guides are in Chinese. Install Git, Python 3, Docker, and Docker Compose, then run the following commands.
+## Explore the desktop
 
-```sh
-git clone https://github.com/Caishenboon/Trikala.git
-cd Trikala
-python scripts/init_env.py
-docker compose up --build
-```
+- **今日 · Today** displays a daily question, pending reflections, and a calendar. Look up Gregorian, Chinese lunar, and Phugpa dates.
+- **观修 · Reflection** offers a quiet timer and space to write. Return to an intention without scoring the day.
+- **术数 · Charts** calculates BaZi and a limited San He Zi Wei chart, or records six physical three-coin throws for an I Ching reading.
+- **三际录 · Journal** lets you search, replay the original result, and compare it with a new analysis.
 
-Open `http://127.0.0.1:3000/start`. Use the `OWNER_BOOTSTRAP_TOKEN` from your local `.env` file to create the first owner. Keep that file private. To stop the app while retaining the database volume, run `docker compose down`. Restart with `docker compose up -d`.
+| Reflection | Four Pillars |
+|---|---|
+| ![Timed reflection and writing](docs/desktop/reflection.png) | ![Four Pillars and solar terms](docs/desktop/bazi.png) |
+| **Zi Wei Dou Shu** | **I Ching** |
+| ![Twelve palaces](docs/desktop/ziwei.png) | ![Hexagrams with marked moving lines](docs/desktop/yijing.png) |
 
-For a first look, run `python scripts/demo.py create` only in a fresh, disposable local database. The examples use fictional data.
+All screenshots show fictional data. Calculations run locally without AI. The [methods and comparisons](research/ALGORITHMS.md) describe what can be reproduced and where schools differ. Symbolic readings cannot establish a past life or validate predictions.
 
-[Windows setup](docs/setup/new-machine-windows.md) · [Linux setup](docs/setup/new-machine-linux.md) · [Backups](docs/operations/backup-restore.md) · [Export and deletion](docs/privacy/data-export-delete.md)
+## Data and upgrades
 
-## How reports work
+The default SQLite book lives in `~/.sanjiguan/books/book-main.sqlite3`. Books and JSON backups are **unencrypted**. Protect your computer and exported files. Under **资料与备份**, export JSON before upgrading. Start a separate empty book with `python3 start_solo.py --book restored`, validate the backup there, restore it, then compare entries and replay a report. Keep the original until verified.
 
-The [Sanji engine](packages/sanji-engine/) computes structured reports without an AI key. Optional [DeepSeek integration](docs/integrations/deepseek-v1.md) can rephrase selected passages. It cannot change calculations, evidence, or rankings.
+The [v1 web release](https://github.com/Caishenboon/Trikala/releases/tag/v1.0.0) used accounts and PostgreSQL. Desktop does not access or migrate that database. The full repository retains historical web files and regression tests at their original paths. Use `start_solo.py` for v2. The desktop ZIP omits the web stack.
 
-The traditional profiles and Trikala’s own interpretations remain experimental (`research_active / UNCONFIRMED / production_activatable=false`). Replaying a calculation checks reproducibility. It cannot establish a past life or validate a prediction.
+## Verification and licensing
 
-## Development and licensing
+Run `python3 -X utf8 -S -m unittest discover -s desktop_tests -t .` from the extracted folder. See [desktop checks](research/CHECKS.md), [design and sources](research/DESIGN.md), and [third-party licenses](THIRD_PARTY_NOTICES.md).
 
-[Architecture](docs/handoff/system-map.md) · [Engine contract](docs/architecture/sanji-engine-contract.md) · [Testing](docs/testing/v1-1-quality.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
-
-Original software is licensed under [AGPL-3.0-or-later](LICENSE). Original rule data, methodology documents, and non-software knowledge structures use CC BY-SA 4.0. Third-party materials retain their own licenses. Private records and restricted sources are excluded. See the [license audit](docs/open-source/license-audit-v1-rc.md) and [trademark policy](TRADEMARKS.md).
+Original software uses [AGPL-3.0-or-later](LICENSE). Original rule data, methodology documents, and non-software knowledge structures use CC BY-SA 4.0. Third-party materials retain their licenses. See the [trademark policy](TRADEMARKS.md).

@@ -1,156 +1,90 @@
 # Trikala · 三际观
 
-[English](README.md) · **简体中文** · [首个正式发布版 v1.0.0](https://github.com/Caishenboon/Trikala/releases/tag/v1.0.0) · [用户指南](docs/user-guide.md)
+[English](README.md) · **简体中文** · [下载桌面版](https://github.com/Caishenboon/Trikala/releases/latest)
 
-> 观因于往际，察缘于当下，见势于未来。
+打开今天的一问，记下看见的事。过些日子，再看看那件想做的小事。
 
-过去许下的愿、结下的缘、养成的习惯，怎样影响今天的选择？如果换一种做法，未来又会怎样？
+Trikala v2.0.0 是个人单机版。观修以宁玛派公开的四种转心思维为线索，另设慈悲反思。术数是独立工具，三际枢在本机按固定规则计算，**无需 AI、账号、密码或联网**。不用安装数据库、Node、Docker 或 Python 包。
 
-三际观是一套个人研究工具。你可以记录经历、梦境与关系，结合易经、八字和紫微斗数观察其中的线索，也可以从藏传佛教的因果、轮回与中阴观念出发反思人生。三际录保留每次分析的输入和规则版本，方便日后重放与对照。
+![新版首页，使用虚构资料](docs/desktop/home.png)
 
-![三际观桌面首页，使用虚构资料](docs/product/evidence/screenshots/v1-ux-home-desktop-1440.png)
+## 三步打开
 
-## 版本说明
+在发布页下载 **Trikala-2.0.0-Desktop.zip**。
 
-v1.0.0 发布的是邀请制网页应用源码，需自行部署。代码内部保留原工程版本号 `1.0.0-rc.1`。无需 AI 密钥即可生成完整的结构化报告。宿世等主题仅供象征性反思，无法证实前世或预测未来。
+1. 电脑需有带 SQLite 的 Python 3.11 或更高版本和现代浏览器。建议 Python 3.12。若电脑没有 Python，请从 [Python 官方下载页](https://www.python.org/downloads/) 安装。完整解压压缩包，保留目录结构。
+2. Windows 双击 `启动三际观.bat`。macOS 可打开 `启动三际观.command`。系统不允许直接打开脚本时，或在 Linux 上，进入解压目录用下面的命令。无需管理员权限。
+3. 程序打开默认浏览器。若浏览器没有自动出现，复制启动窗口里的本次完整地址，在**同一台电脑**的浏览器地址栏打开。用完在启动窗口按 Ctrl+C。关闭网页不会停止程序。重新启动请使用新地址。
 
-相关文档包括 [V1.1 交付说明](docs/product/v1-1-delivery.md) 和 [质量验证](docs/testing/v1-1-quality.md)。
+| 场景 | 在解压目录运行 |
+|---|---|
+| Windows | `py -3 start_solo.py` |
+| macOS、Linux | `python3 start_solo.py` 或 `sh ./启动三际观.command` |
+| 仅体验虚构资料 | `python3 start_solo.py --demo` |
+| 只显示本机临时入口 | `python3 start_solo.py --no-browser` |
+| 打开另一本独立空卷 | `python3 start_solo.py --book study` |
 
-所有传统 Profile 与原创规则仍为
-`research_active / UNCONFIRMED / production_activatable=false`。
+下文 Windows 可将 `python3` 换成 `py -3`。不要双击 HTML、收藏临时地址、转发地址或配置端口转发。此程序不提供公网或局域网入口。没有需要填写的 `.env`。
 
-> **术数引擎定象，规则引擎成断，DeepSeek只成文。**
+## 这一版的变化
 
-结构化结果只由 [`packages/sanji-engine`](packages/sanji-engine/) 决定。DeepSeek 可以造景，
-不能造术；没有 AI 密钥时完整确定性报告仍可使用。
+恢复原开源桌面版的左侧导航、金色「际」印和深色阅读界面。今日页可以直接进八字、紫微和三钱卦。侧栏「三历查日」可在写作时打开，关掉浮窗即可继续写。观修和术数的资料各自独立。
 
-## V1 功能
+从单机测试版升级时，先用旧程序做一份备份，关闭旧程序，再将新包解压到另一个目录启动。相同系统用户和卷名仍用原来的资料目录。没有新增数据迁移。历史报告按当时版本重放，新素材没有手工定性和标签。
 
-- 邀请制 Owner/Member 安全会话、完整原始出生记录与主体隔离。
-- 易经实物三钱、八字、受限三合紫微和京房纳甲六爻的版本化研究 Profile。
-- 六象、宿世、中阴、缘契、命势长图和三际断章的三际原创研究链路。
-- PostgreSQL 三际录、FORCE RLS、导出/删除、Replay、Reanalysis 和版本比较。
-- 无 DeepSeek 密钥时的完整确定性回退；可选模型只润色白名单文字。
+| 观修 | 四柱八字 |
+|---|---|
+| ![观修书写](docs/desktop/reflection.png) | ![四柱节气](docs/desktop/bazi.png) |
+| **紫微斗数** | **易经三钱** |
+| ![紫微十二宫](docs/desktop/ziwei.png) | ![动爻与变卦](docs/desktop/yijing.png) |
 
-## 架构
+## 第一遍怎样用
 
-```text
-Web/PWA → FastAPI → Application Services → sanji-engine（三际枢）
-                                                ↓
-                              PostgreSQL / RLS / Replay / Audit
-                                                ↓
-                                   可选 DeepSeek 成文层
+- **今日**　点「开始观修」或「写随记」。点月历标题查某日的公历、藏历和农历。圆点表示这一天有记录。展示当天的题目按日期轮换，没有打分、运势推送或打卡任务。
+- **观修**　选一个主题。可静坐计时，也可直接写一句观察，附上一件想做的小事后保存。返回今日，点「写回看」。选「继续观察」或「想调整」会继续留在待回看里。选「已做到」后保留原文与回看。
+- **三际录**　按日期、标题、内容或分类找记录。保存后原文保留，可接着写回看。报告可打印、重放、重算。重放核对原始输入、规则和整份输出，重算按现行版本另存。八字、紫微、易经可点「调整资料另算」带入旧表单，修改后作为一条新记录。
+- **术数**　从今日页或术数页选工具，再点「填入虚构示例」。试试把八字时刻改成 23:00，看两套时柱如何不同。紫微需核实农历与时支。三钱卦从初爻向上输入六次，正面 3、反面 2，不替你随机投钱。
+- **研究专题**　保存日期、标题和原文，勾选后按时间回顾。专题只使用日期，不评分、不预测。观修、随记和回看不参与。
+- **主题与来处**　可离线查传统背景和限制。仅手动点外链才会访问相应网站。
+
+所有传统 Profile 和原创评分仍属研究候选，未通过传承或生产审校。可重复计算不代表可预知命运、验证前世或判定往生。详见[算法、来源与分歧](research/ALGORITHMS.md)和[视觉设计与审阅清单](research/DESIGN.md)。
+
+## 资料在哪里
+
+默认资料卷是个人主目录下 `.sanjiguan` 文件夹中 `books` 子目录的 `book-main.sqlite3`。自定义卷名使用英文字母、数字、短横线和下划线，以字母或数字开头，最多 40 个字符。每本卷独立。
+
+资料、输入快照和 JSON 备份都是**明文**。同一系统账户下的软件可能读取它们。请在自己信任且有锁屏、磁盘加密的电脑上使用。备份存到受保护的位置，留意浏览器的下载目录、打印记录、同步盘和自动填充。请勿录入无权处理的他人信息。体验卷只在内存中保留，服务停止后丢失，不能导入个人备份。
+
+在 Codex 云电脑体验时，只用虚构资料，操作共享 Chrome 中已经打开的三际观标签页。云电脑与自己的电脑是两台设备。体验取决于云会话和进程存活时间，不能保证跨会话保留。要长期保存，请在个人电脑上运行本包。
+
+## 备份、升级与回退
+
+1. 点左侧「资料与备份」→「导出 JSON」。检查下载文件确实存在。保留另一份离线副本。
+2. 在资料与备份页选择自己的 JSON，可先做完整性、快照重放和关联检查。校验码不能证明来源，请勿导入陌生文件。确认写入只对空卷开放。恢复会在一个事务内完成。
+3. 可用 `python3 start_solo.py --book restored` 新开空卷，选择文件后点「确认恢复到本卷」。也可一次执行 `python3 start_solo.py --book restored --restore "自己的备份.json"`。核对总数、最近回看、随机几份计算报告和重放，再决定是否改用恢复卷。重启同名卷加 `--book restored`。
+4. 单个 JSON 导入上限 64 MiB。较大的卷或升级前，请先关闭所有使用该卷的服务，复制整个 `books` 文件夹到加密盘。若存在写入日志等伴随文件，先在原版本正常打开、正常关闭，再复制。恢复大卷时先在独立系统账户或空目录验证同版副本，保留原件，避免覆盖同名文件。
+5. 升级时保留原程序与原卷，解压到新目录，先在新卷用备份验证。回退时关闭新程序，使用旧程序和未动过的旧卷。不同版本之间不承诺双向导入，不要让两版共用一个数据库文件。
+
+### 已有第一版个人卷
+
+仅对 `3cccaa5` 版单机资料。先正常关闭旧程序，将原个人目录下 `.sanjiguan-solo` 中的 `book.sqlite3` 复制一份。只指定这份**已关闭的副本**。命令不会自动发现旧数据。
+
+```sh
+python3 start_solo.py --book fromv1 --import-v1 "第一版副本.sqlite3"
 ```
 
-完整入口见 [系统地图](docs/handoff/system-map.md) 和
-[三际枢契约](docs/architecture/sanji-engine-contract.md)。
+程序以只读方式做完整性校验，核对表单与计算快照，向空卷导入。旧报告按原版本重放。点击「按当前版本重算」会另存新报告，研究专题只沿用原来所选记录的日期，旧评分不参与重算。
 
-## 快速开始
+### 历史多人版
 
-需要 Git、Python 3、Docker 和 Docker Compose：
+程序不连接 PostgreSQL，不寻找账号、旧备份或凭据。**没有自动的多人库转换器。** 确需接回时，须由资料所有人明确指定授权主体、记录范围和只读导出副本，先在旧版隔离环境用原有权限核对归属、撤回状态和可导出范围。少量资料可逐条人工核实后录入独立新卷，保留原报告作为历史凭证。批量接回需另行审查字段映射、去标识、关联完整性、历史版本及哈希，先做干跑计数，再向空卷写入并抽查重放。未经确认的条目保持原样。此次只使用虚构样本验证，未接触真实旧库。
 
-```bash
-git clone https://github.com/Caishenboon/Trikala.git
-cd Trikala
-python scripts/init_env.py
-docker compose up --build
+## 验证与源码
+
+```sh
+python3 -X utf8 -S -m unittest discover -s desktop_tests -t .
 ```
 
-打开 `http://127.0.0.1:3000/start`，使用忽略文件 `.env` 中的
-`OWNER_BOOTSTRAP_TOKEN` 完成首次所有者建立。口令只在本机读取，不要粘贴到聊天、
-日志或提交记录。
+可选的桌面验收命令为 `python3 solo/check_ui.py`，开发者需要另装 Playwright 及 Chromium。设置 `SHOTS` 可保存截图。运行软件本身无需这些测试工具。详见[验证说明](research/CHECKS.md)。
 
-停止与重启：
-
-```bash
-docker compose down
-docker compose up -d
-docker compose logs -f web api
-```
-
-`docker compose down` 不删除数据库卷。彻底清理必须显式执行
-`docker compose down --volumes`；该操作不可恢复。
-
-全新电脑请使用 [Windows 手册](docs/setup/new-machine-windows.md) 或
-[Linux 手册](docs/setup/new-machine-linux.md)。新 Codex 从
-[AI 交接入口](docs/handoff/README.md) 开始，不依赖旧聊天或本机路径。
-
-## 虚构 Demo
-
-在全新、可丢弃的本地数据库中：
-
-```bash
-python scripts/demo.py create
-```
-
-Demo 中的主体、地点、梦境、关系和事件全部虚构，不代表现实验证，也不依赖
-DeepSeek 或外部完整数据集。
-
-## 算法与 AI 边界
-
-- 普通用户入口固定为：首页、记录、合参、三际录、我的。
-- 研究管理员区受服务端会话和角色门禁保护。
-- PostgreSQL 是三际录和执行历史的唯一事实来源；浏览器仅保留未提交草稿与显示状态。
-- 原版本 Replay 使用不可变版本和 Hash；彻底删除私人快照后明确返回不可回放。
-- AI 不参与排盘、证据、评分、排序、吉凶、应期或 Hash。
-- API、Web 与 LLM 层不得复制核心算法。
-- 传统机械、流派解释、三际原创和 AI 成文必须分层标注。
-- 未确认 Profile 不代表传统共识；不得伪造经典、师承或来源。
-
-## Ruleset、Profile 与确定性
-
-Ruleset 和 Profile 都有版本、来源、审校/激活状态与内容 Hash。旧资产不得就地改写；
-新版本通过 Reanalysis 显式采用，历史档案仍按原版本 Replay。CI 同时固定 Windows/Linux
-结果、旧聚合 Hash、PostgreSQL、视觉、Lighthouse、Secret Scan 与 Gitleaks。
-
-## 数据安全
-
-数据库是档案唯一事实来源；私人表 FORCE RLS，敏感字段加密，API 不信任前端用户 ID。
-私人正文不进入日志、Trace、公开页面或模型训练材料。用户可以导出、撤销和删除；彻底
-删除导致无法 Replay 时系统明确返回不可用，不伪造恢复。
-
-## 文档入口
-
-- [AI/新工程接手](docs/handoff/README.md)
-- [机器可读项目清单](docs/handoff/project-manifest.json)
-- [系统架构](docs/architecture/sanji-engine-contract.md)
-- [V1 功能与发布清单](docs/releases/v1-checklist.md)
-- [本地和服务器部署](docs/deployment/server.md)
-- [备份与恢复](docs/operations/backup-restore.md)
-- [换电脑迁移](docs/operations/move-computer.md)
-- [导出与删除](docs/privacy/data-export-delete.md)
-- [DeepSeek 配置](docs/integrations/deepseek-v1.md)
-- [安全说明](SECURITY.md)
-- [贡献指南](CONTRIBUTING.md)
-- [开源准备状态](docs/open-source/readiness.md)
-- [首次公开发布摘要](docs/open-source/public-release-summary.md)
-- [开源发布封卷](docs/open-source/public-release-closure-v1.md)
-- [公开发布待确认决定](docs/open-source/publication-decisions.md)
-- [许可证审计](docs/open-source/license-audit-v1-rc.md)
-- [知识库公开边界](docs/open-source/knowledge-boundary-v1-rc.md)
-- [API 契约](docs/api/openapi.yaml)
-
-## 开源与许可证状态
-
-项目原创软件采用 `AGPL-3.0-or-later`；项目原创规则数据、方法文档和非软件知识结构采用
-`CC BY-SA 4.0`。第三方资产保留各自许可，品牌使用另见 `TRADEMARKS.md`。外部数据、
-真实用户资料、restricted/sealed 内容和权利不清资产不属于上述授权。所有规则仍为研究态；详见[开源准备状态](docs/open-source/readiness.md)。
-
-## 开发验证
-
-```bash
-python -m unittest discover -s tests -p "test_*.py"
-python scripts/validate_v1_release.py
-cd apps/web && pnpm install --frozen-lockfile && pnpm build
-```
-
-完整 CI 还会运行 PostgreSQL 16、RLS、HTTP→PostgreSQL E2E、Windows/Linux
-确定性、视觉回归、Lighthouse、Gitleaks、许可证和 Docker 干净启动门禁。
-
-## 当前限制
-
-研究结果不是现实有效性证明或保证预测。外部数据 Connector 默认禁用；生产 KMS、数据地区、备份保留、
-删除 SLA、restricted/sealed 内容和生产规则激活仍待负责人或合格审校人确认。
-
-贡献前阅读 [AGENTS.md](AGENTS.md)、[CONTRIBUTING.md](CONTRIBUTING.md) 与
-[SECURITY.md](SECURITY.md)。
+`start_solo.py`、`solo/`、`packages/` 构成唯一启动路径。历史多人代码、迁移和旧测试在完整仓库中保留原路径，供回归验证。单机运行包不含旧站。历史文件的说明只适用于各自的版本。版权与授权见 `LICENSE`、`LICENSES/`、`THIRD_PARTY_NOTICES.md`。

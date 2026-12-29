@@ -1,0 +1,864 @@
+[
+  {
+    "data": {
+      "mode": "记录",
+      "day": "2024-01-01",
+      "title": "虚构 • 旧记录",
+      "kind": "lx_meng",
+      "direction": "neutral",
+      "tags": "水",
+      "note": "虚构梦境"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [],
+    "hashes": [],
+    "original": {
+      "data": {
+        "mode": "记录",
+        "day": "2024-01-01",
+        "title": "虚构 • 旧记录",
+        "kind": "lx_meng",
+        "direction": "neutral",
+        "tags": "水",
+        "note": "虚构梦境"
+      },
+      "requests": [],
+      "results": [],
+      "stamp": "2026-04-01T00:00:00+00:00",
+      "parent": null,
+      "sources": []
+    }
+  },
+  {
+    "data": {
+      "mode": "命势",
+      "title": "虚构 • 旧卷"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [
+      1
+    ],
+    "hashes": [
+      "sha256:737dadc8f0eedc3a98b6e5fa1ef9298f6c91a3cca84236e6d99120fa1db491f1"
+    ],
+    "original": {
+      "data": {
+        "mode": "命势",
+        "title": "虚构 • 旧卷"
+      },
+      "requests": [
+        {
+          "schema_version": "engine-request/1.0.0",
+          "engine_api_version": "1.0",
+          "run_id": "solo-v1",
+          "run_mode": "research_preview",
+          "requested_modules": [
+            "life-chart"
+          ],
+          "input_snapshot": {
+            "operation": "run_life_trend_v1",
+            "profile_id": "00000000-0000-0000-0000-000000000001",
+            "subject_id": "00000000-0000-0000-0000-000000000001",
+            "as_of": "2026-04-01T00:00:00+00:00",
+            "start_date": "2024-01-01",
+            "end_date": "2026-04-01",
+            "granularity": "year",
+            "future_bucket_count": 2,
+            "factors": [
+              {
+                "factor_id": "00000000-0000-0000-0000-000000000001:lx_meng",
+                "factor_type": "lx_meng",
+                "factor_kind": "evidence",
+                "source_system": "authorized_user_record",
+                "source_record_id": "00000000-0000-0000-0000-000000000001",
+                "source_fact_path": "record/lx_meng",
+                "occurred_on": "2024-01-01",
+                "date_precision": "exact_date",
+                "direction": "neutral",
+                "magnitude_bp": 1600,
+                "source_reliability_bp": 7000,
+                "mapping_reliability_bp": 7000,
+                "independence_group": "00000000-0000-0000-0000-000000000001",
+                "shared_source_group": "record:00000000-0000-0000-0000-000000000001",
+                "tags": [
+                  "水"
+                ],
+                "boundary_sensitivity_bp": 0,
+                "conflict": false,
+                "epistemic_status": "observed",
+                "rule_id": "LIFE_TREND.AUTHORIZED_RECORD.V1",
+                "rule_version": "1.0.0"
+              }
+            ]
+          },
+          "ruleset_bundle_id": "life-trend-research-v1.0.0",
+          "data_versions": {
+            "tzdb": "2025.2",
+            "ephemeris": "astronomy-engine/2.1.19",
+            "calendar_dataset": "calendar-baseline/1.0.0"
+          },
+          "deterministic_context": {
+            "as_of": "2026-04-01T00:00:00+00:00",
+            "random_method": "none",
+            "random_seed": null
+          },
+          "requested_trace_level": "full"
+        }
+      ],
+      "results": [
+        {
+          "schema_version": "engine-result/1.0.0",
+          "engine_api_version": "1.0",
+          "engine_version": "0.1.0",
+          "run_id": "solo-v1",
+          "ruleset_bundle_id": "life-trend-research-v1.0.0",
+          "ruleset_bundle_hash": "sha256:825de4b5857b6cd311a0de7871cf9f02459a09bc18adcad4d45b36345f701af3",
+          "input_hash": "sha256:df00eaa5cfa03557b7032a075a511b434c3b20cf3c25fad528b4e70c42233ed3",
+          "status": "complete",
+          "module_results": {
+            "life-chart": {
+              "module_id": "life-chart",
+              "module_version": "1.0.0",
+              "method_id": "LIFE_TREND.SANJI_ORIGINAL.RESEARCH.V1",
+              "method_status": "research_active",
+              "tradition_scope": "sanji_original",
+              "review_status": "UNCONFIRMED",
+              "production_activatable": false,
+              "result": {
+                "schema_version": "life-trend-result/1.0.0",
+                "tradition_scope": "sanji_original",
+                "activation": "research_active",
+                "review_status": "UNCONFIRMED",
+                "production_activatable": false,
+                "engine_version": "0.1.0",
+                "ruleset_version": "life-trend-rules/1.0.0",
+                "ruleset_hash": "sha256:e9f2a044f7b9a6495bede7d45d4bbdc6a29a68294ef8b82579679bd771d63121",
+                "evidence_policy_version": "liuxiang-user-evidence-policy/1.0.0",
+                "report_template_version": "sanji-report-template/1.0.0",
+                "profile_id": "00000000-0000-0000-0000-000000000001",
+                "subject_id": "00000000-0000-0000-0000-000000000001",
+                "as_of": "2026-04-01T00:00:00+00:00",
+                "granularity": "year",
+                "timeline_segments": [
+                  "observed_past",
+                  "current_state",
+                  "projected_future",
+                  "insufficient_gap"
+                ],
+                "factors": [
+                  {
+                    "factor_id": "00000000-0000-0000-0000-000000000001:lx_meng",
+                    "factor_type": "lx_meng",
+                    "factor_kind": "evidence",
+                    "source_system": "authorized_user_record",
+                    "source_record_id": "00000000-0000-0000-0000-000000000001",
+                    "source_execution_id": null,
+                    "occurred_on": "2024-01-01",
+                    "date_precision": "exact_date",
+                    "interval_start": "2024-01-01",
+                    "interval_end": "2024-01-01",
+                    "direction": "neutral",
+                    "magnitude_bp": 1600,
+                    "source_reliability_bp": 7000,
+                    "mapping_reliability_bp": 7000,
+                    "independence_group": "00000000-0000-0000-0000-000000000001",
+                    "shared_source_group": "record:00000000-0000-0000-0000-000000000001",
+                    "epistemic_status": "observed",
+                    "boundary_sensitive": false,
+                    "conflict": false,
+                    "tags": [
+                      "水"
+                    ],
+                    "rule_id": "LIFE_TREND.AUTHORIZED_RECORD.V1",
+                    "rule_version": "1.0.0",
+                    "source_refs": [],
+                    "protected_entities": [],
+                    "scoring_allowed": true,
+                    "content_hash": "sha256:8ea8f1a41aba614a7b0dc0fdaf8a7cd1754fb9ff377157a071fea0b1919e131e"
+                  }
+                ],
+                "effective_factor_ids": [
+                  "00000000-0000-0000-0000-000000000001:lx_meng"
+                ],
+                "deduplication": [
+                  {
+                    "shared_source_group": "record:00000000-0000-0000-0000-000000000001",
+                    "retained_factor_id": "00000000-0000-0000-0000-000000000001:lx_meng",
+                    "discounted_factor_ids": [],
+                    "policy": "single_strongest_factor_per_shared_source_group"
+                  }
+                ],
+                "unallocated_factor_ids": [],
+                "buckets": [
+                  {
+                    "bucket_id": "2024",
+                    "stable_order": 0,
+                    "start": "2024",
+                    "end": "2024",
+                    "time_precision": "year_only",
+                    "segment": "observed_past",
+                    "candle": {
+                      "open": 0,
+                      "high": 0,
+                      "low": -784,
+                      "close": -784
+                    },
+                    "confidence_bp": 3362,
+                    "coverage_bp": 1450,
+                    "support_count": 0,
+                    "counter_count": 0,
+                    "conflict_count": 0,
+                    "driver_factor_ids": [
+                      "00000000-0000-0000-0000-000000000001:lx_meng"
+                    ],
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "tags": [
+                      "水"
+                    ],
+                    "missing": [],
+                    "trace_ref": "trace:bucket:2024",
+                    "open_policy": "carry_forward_last_valid_close",
+                    "simultaneous_factor_policy": "unordered_directional_extrema",
+                    "status": "provisional",
+                    "auspice": {
+                      "state": "neutral",
+                      "label": "平",
+                      "rule_id": "LIFE_TREND.AUSPICE.NEUTRAL.V1",
+                      "supporting_factor_ids": [],
+                      "counterevidence_factor_ids": [],
+                      "confidence_bp": 3362,
+                      "trace_ref": "trace:auspice:2024"
+                    },
+                    "content_hash": "sha256:4b780c436bdb0b09fe525fec5540b0bc9cf8f4de2323b635aff193a3c0bd392a"
+                  },
+                  {
+                    "bucket_id": "2025",
+                    "stable_order": 1,
+                    "start": "2025",
+                    "end": "2025",
+                    "time_precision": "year_only",
+                    "segment": "insufficient_gap",
+                    "candle": null,
+                    "confidence_bp": 0,
+                    "coverage_bp": 0,
+                    "support_count": 0,
+                    "counter_count": 0,
+                    "conflict_count": 0,
+                    "driver_factor_ids": [],
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "tags": [],
+                    "missing": [
+                      "no_allocated_evidence"
+                    ],
+                    "trace_ref": "trace:bucket:2025",
+                    "open_policy": "carry_forward_last_valid_close",
+                    "simultaneous_factor_policy": "unordered_directional_extrema",
+                    "status": "insufficient",
+                    "auspice": {
+                      "state": "insufficient",
+                      "label": "资料不足，暂不定吉凶",
+                      "rule_id": "LIFE_TREND.AUSPICE.INSUFFICIENT.V1",
+                      "supporting_factor_ids": [],
+                      "counterevidence_factor_ids": [],
+                      "confidence_bp": 0,
+                      "trace_ref": "trace:auspice:2025"
+                    },
+                    "content_hash": "sha256:a47af75466a42c8808dc60249f3f9f4c44304fc2f3fff0deab33b7d4f48fc921"
+                  },
+                  {
+                    "bucket_id": "2026",
+                    "stable_order": 2,
+                    "start": "2026",
+                    "end": "2026",
+                    "time_precision": "year_only",
+                    "segment": "insufficient_gap",
+                    "candle": null,
+                    "confidence_bp": 0,
+                    "coverage_bp": 0,
+                    "support_count": 0,
+                    "counter_count": 0,
+                    "conflict_count": 0,
+                    "driver_factor_ids": [],
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "tags": [],
+                    "missing": [
+                      "no_allocated_evidence"
+                    ],
+                    "trace_ref": "trace:bucket:2026",
+                    "open_policy": "carry_forward_last_valid_close",
+                    "simultaneous_factor_policy": "unordered_directional_extrema",
+                    "status": "insufficient",
+                    "auspice": {
+                      "state": "insufficient",
+                      "label": "资料不足，暂不定吉凶",
+                      "rule_id": "LIFE_TREND.AUSPICE.INSUFFICIENT.V1",
+                      "supporting_factor_ids": [],
+                      "counterevidence_factor_ids": [],
+                      "confidence_bp": 0,
+                      "trace_ref": "trace:auspice:2026"
+                    },
+                    "content_hash": "sha256:7c46ddf9d07c9d55313fbc5a88bcfdaa2a383fa72909ae967dd39939fc4e5e34"
+                  }
+                ],
+                "timing_windows": [
+                  {
+                    "window_id": "timing:2024",
+                    "start": "2024",
+                    "end": "2024",
+                    "time_precision": "year_only",
+                    "type": "change_window",
+                    "trigger_conditions": [
+                      "00000000-0000-0000-0000-000000000001:lx_meng"
+                    ],
+                    "enhancing_factor_ids": [],
+                    "weakening_factor_ids": [],
+                    "strength_bp": 784,
+                    "confidence_bp": 3362,
+                    "status": "provisional",
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "trace_ref": "trace:timing:2024"
+                  }
+                ],
+                "position_scale": {
+                  "internal": [
+                    -10000,
+                    10000
+                  ],
+                  "display": [
+                    -100,
+                    100
+                  ]
+                },
+                "evidence_density_label": "证据密度",
+                "no_interpolation": true,
+                "no_llm_or_oracle_core_input": true,
+                "report_structure": {
+                  "chapter": "持衡观变 · 平",
+                  "symbolic_title": "持衡观变",
+                  "image_text": "长卷依时展开，势位回落；明处据实落笔，空处仍留白。",
+                  "plain_interpretation": "本报告按year时间桶汇总去重后的授权事实。当前吉凶状态为“平”，未来窗口均为规则推演，不会把结构引用或资料数量直接当作势位。",
+                  "past": "往际共有1个时间桶，其中1个形成可追溯势位。",
+                  "current": "当下窗口资料不足，暂不形成蜡烛。",
+                  "future": "未生成未来窗口；没有以随机插值补齐曲线。",
+                  "life_trend_summary": "有效蜡烛1个，空白窗口2个。",
+                  "auspice": "平",
+                  "timing": [
+                    {
+                      "window_id": "timing:2024",
+                      "type": "change_window",
+                      "start": "2024",
+                      "end": "2024",
+                      "confidence_bp": 3362
+                    }
+                  ],
+                  "evidence_contracts": [],
+                  "counterevidence": [],
+                  "contested": [],
+                  "missing": [
+                    "no_allocated_evidence"
+                  ],
+                  "action_guidance": "守常观察，以新增事实校正后续窗口。",
+                  "research_status": "sanji_original / research_active / UNCONFIRMED / production_activatable=false",
+                  "versions": {
+                    "engine": "0.1.0",
+                    "ruleset": "life-trend-rules/1.0.0",
+                    "evidence_policy": "liuxiang-user-evidence-policy/1.0.0",
+                    "template": "sanji-report-template/1.0.0"
+                  }
+                },
+                "core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21",
+                "deterministic_report": {
+                  "chapter": "持衡观变 · 平",
+                  "symbolic_title": "持衡观变",
+                  "image_text": "长卷依时展开，势位回落；明处据实落笔，空处仍留白。",
+                  "plain_interpretation": "本报告按year时间桶汇总去重后的授权事实。当前吉凶状态为“平”，未来窗口均为规则推演，不会把结构引用或资料数量直接当作势位。",
+                  "past": "往际共有1个时间桶，其中1个形成可追溯势位。",
+                  "current": "当下窗口资料不足，暂不形成蜡烛。",
+                  "future": "未生成未来窗口；没有以随机插值补齐曲线。",
+                  "life_trend_summary": "有效蜡烛1个，空白窗口2个。",
+                  "auspice": "平",
+                  "timing": [
+                    {
+                      "window_id": "timing:2024",
+                      "type": "change_window",
+                      "start": "2024",
+                      "end": "2024",
+                      "confidence_bp": 3362
+                    }
+                  ],
+                  "evidence_contracts": [],
+                  "counterevidence": [],
+                  "contested": [],
+                  "missing": [
+                    "no_allocated_evidence"
+                  ],
+                  "action_guidance": "守常观察，以新增事实校正后续窗口。",
+                  "research_status": "sanji_original / research_active / UNCONFIRMED / production_activatable=false",
+                  "versions": {
+                    "engine": "0.1.0",
+                    "ruleset": "life-trend-rules/1.0.0",
+                    "evidence_policy": "liuxiang-user-evidence-policy/1.0.0",
+                    "template": "sanji-report-template/1.0.0"
+                  },
+                  "core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21"
+                },
+                "deterministic_report_hash": "sha256:be39ae777b3da3916349c195c9b8a14a93c3adb9de954e23065f90fb33504207",
+                "narrative_input": {
+                  "schema_version": "life-trend-narrative-input/1.0.0",
+                  "core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21",
+                  "report_outline": {
+                    "chapter": "持衡观变 · 平",
+                    "symbolic_title": "持衡观变",
+                    "image_text": "长卷依时展开，势位回落；明处据实落笔，空处仍留白。",
+                    "plain_interpretation": "本报告按year时间桶汇总去重后的授权事实。当前吉凶状态为“平”，未来窗口均为规则推演，不会把结构引用或资料数量直接当作势位。",
+                    "past": "往际共有1个时间桶，其中1个形成可追溯势位。",
+                    "current": "当下窗口资料不足，暂不形成蜡烛。",
+                    "future": "未生成未来窗口；没有以随机插值补齐曲线。",
+                    "life_trend_summary": "有效蜡烛1个，空白窗口2个。",
+                    "auspice": "平",
+                    "timing": [
+                      {
+                        "window_id": "timing:2024",
+                        "type": "change_window",
+                        "start": "2024",
+                        "end": "2024",
+                        "confidence_bp": 3362
+                      }
+                    ],
+                    "evidence_contracts": [],
+                    "counterevidence": [],
+                    "contested": [],
+                    "missing": [
+                      "no_allocated_evidence"
+                    ],
+                    "action_guidance": "守常观察，以新增事实校正后续窗口。",
+                    "research_status": "sanji_original / research_active / UNCONFIRMED / production_activatable=false",
+                    "versions": {
+                      "engine": "0.1.0",
+                      "ruleset": "life-trend-rules/1.0.0",
+                      "evidence_policy": "liuxiang-user-evidence-policy/1.0.0",
+                      "template": "sanji-report-template/1.0.0"
+                    },
+                    "core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21"
+                  },
+                  "locked_timeline": [
+                    {
+                      "bucket_id": "2024",
+                      "segment": "observed_past",
+                      "candle": {
+                        "open": 0,
+                        "high": 0,
+                        "low": -784,
+                        "close": -784
+                      },
+                      "confidence_bp": 3362,
+                      "auspice": "neutral"
+                    },
+                    {
+                      "bucket_id": "2025",
+                      "segment": "insufficient_gap",
+                      "candle": null,
+                      "confidence_bp": 0,
+                      "auspice": "insufficient"
+                    },
+                    {
+                      "bucket_id": "2026",
+                      "segment": "insufficient_gap",
+                      "candle": null,
+                      "confidence_bp": 0,
+                      "auspice": "insufficient"
+                    }
+                  ],
+                  "locked_timing_windows": [
+                    {
+                      "window_id": "timing:2024",
+                      "start": "2024",
+                      "end": "2024",
+                      "time_precision": "year_only",
+                      "type": "change_window",
+                      "trigger_conditions": [
+                        "00000000-0000-0000-0000-000000000001:lx_meng"
+                      ],
+                      "enhancing_factor_ids": [],
+                      "weakening_factor_ids": [],
+                      "strength_bp": 784,
+                      "confidence_bp": 3362,
+                      "status": "provisional",
+                      "supporting_factor_ids": [],
+                      "counterevidence_factor_ids": [],
+                      "trace_ref": "trace:timing:2024"
+                    }
+                  ],
+                  "allowed_names": [],
+                  "protected_entities": [],
+                  "epistemic_suffixes": [
+                    "【可能】",
+                    "【相争】",
+                    "【可能·资料不足】"
+                  ]
+                },
+                "narrative_input_hash": "sha256:26080feb2371f4c73431c485b6c586568315eef2cf65fb360e25bf0407bcd98b",
+                "trace_hash": "sha256:369cdbf694c1861458d93dee37f21bfcb148bbcff52ea60da3bc084cb4fe0ca3",
+                "result_hash": "sha256:976deff996b71d2c6559abc9486a5e4f81048fa7e7a49d32111680afd11316f4"
+              },
+              "trace_step_ids": [
+                "life-chart:100:normalize_and_deduplicate_factors",
+                "life-chart:200:select_time_buckets",
+                "life-chart:300:calculate_integer_ohlc",
+                "life-chart:400:derive_auspice_and_timing",
+                "life-chart:500:render_deterministic_report"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "uncertainties": [
+                "LIFE_TREND_RULES_UNCONFIRMED",
+                "NO_REAL_WORLD_PREDICTIVE_VALIDATION"
+              ],
+              "sensitivity_flags": [],
+              "content_hash": "sha256:3a9ce2762418015ad01eac30d461a94241188bb4c2270b5980acbfcbd97fb472"
+            }
+          },
+          "trace": [
+            {
+              "step_id": "life-chart:100:normalize_and_deduplicate_factors",
+              "sequence": 100,
+              "module_id": "life-chart",
+              "operation": "normalize_and_deduplicate_factors",
+              "input_refs": [
+                "input:life-trend"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "parameters": {
+                "factor_hashes": [
+                  "sha256:8ea8f1a41aba614a7b0dc0fdaf8a7cd1754fb9ff377157a071fea0b1919e131e"
+                ],
+                "deduplication": [
+                  {
+                    "shared_source_group": "record:00000000-0000-0000-0000-000000000001",
+                    "retained_factor_id": "00000000-0000-0000-0000-000000000001:lx_meng",
+                    "discounted_factor_ids": [],
+                    "policy": "single_strongest_factor_per_shared_source_group"
+                  }
+                ]
+              },
+              "output_refs": [
+                "life-chart:normalize_and_deduplicate_factors"
+              ],
+              "calculation_hash": "sha256:22a9df0f6313c40aa6c323817291b4d73fa080135384e3d56c06adf16984247d"
+            },
+            {
+              "step_id": "life-chart:200:select_time_buckets",
+              "sequence": 200,
+              "module_id": "life-chart",
+              "operation": "select_time_buckets",
+              "input_refs": [
+                "input:life-trend"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "parameters": {
+                "granularity": "year",
+                "keys": [
+                  "2024",
+                  "2025",
+                  "2026"
+                ],
+                "unallocated_factor_ids": []
+              },
+              "output_refs": [
+                "life-chart:select_time_buckets"
+              ],
+              "calculation_hash": "sha256:3b25c5ff4a1c44a4c38392d1d772eeb4451d0995f450e8546a13287c626d46ec"
+            },
+            {
+              "step_id": "life-chart:300:calculate_integer_ohlc",
+              "sequence": 300,
+              "module_id": "life-chart",
+              "operation": "calculate_integer_ohlc",
+              "input_refs": [
+                "input:life-trend"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "parameters": {
+                "bucket_hashes": [
+                  "sha256:4b780c436bdb0b09fe525fec5540b0bc9cf8f4de2323b635aff193a3c0bd392a",
+                  "sha256:a47af75466a42c8808dc60249f3f9f4c44304fc2f3fff0deab33b7d4f48fc921",
+                  "sha256:7c46ddf9d07c9d55313fbc5a88bcfdaa2a383fa72909ae967dd39939fc4e5e34"
+                ],
+                "gap_open_policy": "carry_forward_last_valid_close",
+                "simultaneous_factor_policy": "unordered_directional_extrema"
+              },
+              "output_refs": [
+                "life-chart:calculate_integer_ohlc"
+              ],
+              "calculation_hash": "sha256:0e5b95359b553ced3f00c5be1cd1cc58476e7e5fc365789c2f9ecfccd1eb6d35"
+            },
+            {
+              "step_id": "life-chart:400:derive_auspice_and_timing",
+              "sequence": 400,
+              "module_id": "life-chart",
+              "operation": "derive_auspice_and_timing",
+              "input_refs": [
+                "input:life-trend"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "parameters": {
+                "auspice": [
+                  {
+                    "state": "neutral",
+                    "label": "平",
+                    "rule_id": "LIFE_TREND.AUSPICE.NEUTRAL.V1",
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "confidence_bp": 3362,
+                    "trace_ref": "trace:auspice:2024"
+                  },
+                  {
+                    "state": "insufficient",
+                    "label": "资料不足，暂不定吉凶",
+                    "rule_id": "LIFE_TREND.AUSPICE.INSUFFICIENT.V1",
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "confidence_bp": 0,
+                    "trace_ref": "trace:auspice:2025"
+                  },
+                  {
+                    "state": "insufficient",
+                    "label": "资料不足，暂不定吉凶",
+                    "rule_id": "LIFE_TREND.AUSPICE.INSUFFICIENT.V1",
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "confidence_bp": 0,
+                    "trace_ref": "trace:auspice:2026"
+                  }
+                ],
+                "timing_windows": [
+                  {
+                    "window_id": "timing:2024",
+                    "start": "2024",
+                    "end": "2024",
+                    "time_precision": "year_only",
+                    "type": "change_window",
+                    "trigger_conditions": [
+                      "00000000-0000-0000-0000-000000000001:lx_meng"
+                    ],
+                    "enhancing_factor_ids": [],
+                    "weakening_factor_ids": [],
+                    "strength_bp": 784,
+                    "confidence_bp": 3362,
+                    "status": "provisional",
+                    "supporting_factor_ids": [],
+                    "counterevidence_factor_ids": [],
+                    "trace_ref": "trace:timing:2024"
+                  }
+                ]
+              },
+              "output_refs": [
+                "life-chart:derive_auspice_and_timing"
+              ],
+              "calculation_hash": "sha256:62d478c491baad9aa4bebc37b166dc278bf5dfc51a62be154225c97258d546fd"
+            },
+            {
+              "step_id": "life-chart:500:render_deterministic_report",
+              "sequence": 500,
+              "module_id": "life-chart",
+              "operation": "render_deterministic_report",
+              "input_refs": [
+                "input:life-trend"
+              ],
+              "rule_refs": [
+                "life-trend-rules/1.0.0"
+              ],
+              "source_refs": [
+                "SANJI_ORIGINAL_RESEARCH"
+              ],
+              "parameters": {
+                "core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21",
+                "deterministic_report_hash": "sha256:be39ae777b3da3916349c195c9b8a14a93c3adb9de954e23065f90fb33504207",
+                "narrative_input_hash": "sha256:26080feb2371f4c73431c485b6c586568315eef2cf65fb360e25bf0407bcd98b"
+              },
+              "output_refs": [
+                "life-chart:render_deterministic_report"
+              ],
+              "calculation_hash": "sha256:1bb0789081761c1facb6637d4ae816bb312ffdeeb62484a40de98138d86589e8"
+            }
+          ],
+          "trace_hash": "sha256:369cdbf694c1861458d93dee37f21bfcb148bbcff52ea60da3bc084cb4fe0ca3",
+          "replay_manifest": {
+            "schema_version": "replay-manifest/1.0.0",
+            "engine_version": "0.1.0",
+            "engine_api_version": "1.0",
+            "canonicalization_version": "jcs-rfc8785-subset/1.0.0",
+            "ruleset_bundle_id": "life-trend-research-v1.0.0",
+            "ruleset_bundle_hash": "sha256:825de4b5857b6cd311a0de7871cf9f02459a09bc18adcad4d45b36345f701af3",
+            "data_versions": {
+              "tzdb": "2025.2",
+              "ephemeris": "astronomy-engine/2.1.19",
+              "calendar_dataset": "calendar-baseline/1.0.0"
+            },
+            "input_hash": "sha256:df00eaa5cfa03557b7032a075a511b434c3b20cf3c25fad528b4e70c42233ed3",
+            "trace_hash": "sha256:369cdbf694c1861458d93dee37f21bfcb148bbcff52ea60da3bc084cb4fe0ca3",
+            "random_context": {
+              "as_of": "2026-04-01T00:00:00+00:00",
+              "random_method": "none",
+              "random_seed": null
+            },
+            "method_versions": {
+              "life-chart": "LIFE_TREND.SANJI_ORIGINAL.RESEARCH.V1"
+            },
+            "domain_result_hashes": {
+              "life_trend_core_output_hash": "sha256:fd3a6a02d8c27daf4a2a8897141f7009c7898680d0efdc4c744c292bcc952c21",
+              "life_trend_deterministic_report_hash": "sha256:be39ae777b3da3916349c195c9b8a14a93c3adb9de954e23065f90fb33504207",
+              "life_trend_narrative_input_hash": "sha256:26080feb2371f4c73431c485b6c586568315eef2cf65fb360e25bf0407bcd98b",
+              "life_trend_domain_trace_hash": "sha256:369cdbf694c1861458d93dee37f21bfcb148bbcff52ea60da3bc084cb4fe0ca3",
+              "life_trend_result_hash": "sha256:976deff996b71d2c6559abc9486a5e4f81048fa7e7a49d32111680afd11316f4"
+            },
+            "content_hash": "sha256:a7f8a176327ac02a99be9139bd268fc1f037acbdc0a7cd066adfcb46c294508e"
+          },
+          "disabled_modules": [],
+          "warnings": [],
+          "output_hash": "sha256:737dadc8f0eedc3a98b6e5fa1ef9298f6c91a3cca84236e6d99120fa1db491f1"
+        }
+      ],
+      "stamp": "2026-04-01T00:00:00+00:00",
+      "parent": null,
+      "sources": [
+        1
+      ]
+    }
+  },
+  {
+    "data": {
+      "mode": "八字",
+      "title": "虚构",
+      "day": "2000-02-05",
+      "clock": "12:30",
+      "place": "示例城",
+      "lat": "31.23",
+      "lon": "121.47",
+      "zone": "Asia/Shanghai"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [],
+    "hashes": [
+      "sha256:70e0da270191fa8f34b45f752ad5dbeb3dee2b6cf2307c5cc49d7740a6876635"
+    ]
+  },
+  {
+    "data": {
+      "mode": "紫微",
+      "title": "虚构",
+      "year": "2000",
+      "month": "1",
+      "lunar": "1",
+      "hour": "0",
+      "target": "2026",
+      "zone": "Asia/Shanghai",
+      "legal": "2000-02-05T00:30:00+08:00",
+      "sex": "male"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [],
+    "hashes": [
+      "sha256:1c89f444b6861a0a2908d407e3a303fb2f4d156f79c87ab60a819555029dac85"
+    ]
+  },
+  {
+    "data": {
+      "mode": "易经",
+      "title": "虚构",
+      "1": "222",
+      "2": "223",
+      "3": "233",
+      "4": "333",
+      "5": "222",
+      "6": "233",
+      "stem": "甲"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [],
+    "hashes": [
+      "sha256:e53099ac2c29c4918b65f20b7f6a78a26d0823281e629785e4d28f6e816220e7",
+      "sha256:41f48b3d46da0b434c228a7e3ab0412904b6116be2f37be71a7f042aab3935ff"
+    ]
+  },
+  {
+    "data": {
+      "mode": "六象",
+      "title": "虚构"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [
+      1
+    ],
+    "hashes": [
+      "sha256:e5c5f89d091747398413bd43769b9ccd5d24651494a86263ddcb7e1efee0b17e"
+    ]
+  },
+  {
+    "data": {
+      "mode": "中阴",
+      "title": "虚构"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [
+      1
+    ],
+    "hashes": [
+      "sha256:b7c339cab21b99d39b5f0c644d5c0daec84156a9240322b1c2ff77445c7f0edb"
+    ]
+  },
+  {
+    "data": {
+      "mode": "宿世",
+      "title": "虚构"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [
+      1
+    ],
+    "hashes": [
+      "sha256:875af35e726ed2afdce17942a82869ab856751377be8b70db42b23719236f9e1"
+    ]
+  },
+  {
+    "data": {
+      "mode": "缘契",
+      "title": "虚构"
+    },
+    "stamp": "2026-04-01T00:00:00+00:00",
+    "sources": [
+      1
+    ],
+    "hashes": [
+      "sha256:1b5b963553ffab4e6d63a017582ef6e23485bf017b63aa585dac5deb0bb8362e"
+    ]
+  }
+]

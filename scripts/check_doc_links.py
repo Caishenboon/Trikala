@@ -11,6 +11,7 @@ external = set()
 checked_local = 0
 
 documents = list((ROOT / "docs").rglob("*.md"))
+documents.extend((ROOT / "research").rglob("*.md"))
 documents.extend(path for path in (ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "AGENTS.md") if path.exists())
 for document in documents:
     text = document.read_text(encoding="utf-8")
